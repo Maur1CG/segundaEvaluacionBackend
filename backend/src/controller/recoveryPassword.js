@@ -31,7 +31,7 @@ recoveryPasswordController.requestCode = async (req, res) => {
 
       config.JWT.secret,
 
-      //#3- ¿cuando expira?
+     
 
       { expiresIn: "15m" },
 
@@ -111,9 +111,7 @@ recoveryPasswordController.verifyCode = async (req, res) => {
 
     const decoded = jsonwebtoken.verify(token, config.JWT.secret);
 
-    //Ahora, comparar el código que el usuario escribió
 
-    //con el que está guardado en el token
 
     if (code !== decoded.randomCode) {
 
@@ -167,9 +165,7 @@ recoveryPasswordController.newPassword = async (req, res) => {
 
     }
 
-    //Vamos a comprobar que la constante verified que está en el token
-
-    //ya esté en true (O sea qu haya pasado por el paso 2)
+  
 
     const token = req.cookies.recoveryCookie;
 
