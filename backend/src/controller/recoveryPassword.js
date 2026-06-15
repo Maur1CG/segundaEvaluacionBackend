@@ -3,7 +3,7 @@ import bcrypt from "bcryptjs";
 import crypto from "crypto"; 
 import nodemailer from "nodemailer"; 
 import { config } from "../../config.js";
-import customerModel from "../models/customers.js";
+import pacienteModel from "../models/paciente.js";
 
 const recoveryPasswordController = {};
 
@@ -12,18 +12,14 @@ recoveryPasswordController.requestCode = async (req, res) => {
   try {
     const { email } = req.body;
 
-    const userFound = await customerModel.findOne({ email });
+    const userFound = await pacienteModel.findOne({ email });
 
     if (!userFound) {
 
       return res.status(404).json({ message: "User not found" });
-
     }
   
-
     const randomCode = crypto.randomBytes(3).toString("hex");
-
-  
 
     const token = jsonwebtoken.sign(
 
@@ -75,7 +71,7 @@ recoveryPasswordController.requestCode = async (req, res) => {
 
     };
 
-    //#3- Enviar correo electrónico
+    
 
     transporter.sendMail(mailOptions, (error, info) => {
 
@@ -105,13 +101,11 @@ recoveryPasswordController.verifyCode = async (req, res) => {
 
   try {
 
-    //#1- Solicitamos los datos
+ 
 
     const { code } = req.body;
 
-    //Obtenemos la información que está dentro del token
-
-    //Accedemos a la cookie
+    
 
     const token = req.cookies.recoveryCookie;
 
@@ -127,21 +121,19 @@ recoveryPasswordController.verifyCode = async (req, res) => {
 
     }
 
-    //En cambio, si escribe bien el código
-
-    //vamos a colocar en el token que ya está verificado
+   
 
     const newToken = jsonwebtoken.sign(
 
-      //#1- ¿Qué vamos a guardar?
+      
 
       { email: decoded.email, userType: "customer", verified: true },
 
-      //#2- Secret key
+     
 
       config.JWT.secret,
 
-      //#3- ¿Cúando expira?
+      
 
       { expiresIn: "15m" },
 
@@ -167,7 +159,7 @@ recoveryPasswordController.newPassword = async (req, res) => {
 
     const { newPassword, confirmNewPassword } = req.body;
 
-    //Comparo las dos contraseñas
+   
 
     if (newPassword !== confirmNewPassword) {
 
@@ -189,13 +181,11 @@ recoveryPasswordController.newPassword = async (req, res) => {
 
     }
 
-    //////////
-
-    //Encriptar la contraseña
+    
 
     const passwordHash = await bcrypt.hash(newPassword, 10);
 
-    //Actualizar la contraseña en la base de datos
+  
 
     await customerModel.findOneAndUpdate(
 
