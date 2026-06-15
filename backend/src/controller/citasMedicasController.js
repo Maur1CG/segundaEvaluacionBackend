@@ -1,11 +1,9 @@
-import citaMedica from "../models/citasMedicas.js"
-
 import citaMedicaModel from "../models/citasMedicas.js"
 
 const citaMedicaController = {};
 
 citaMedicaController.getCita = async (req, res) => {
-    const cita = await citaMedicaModel.find();
+    const cita = await citaMedica.find();
     res.json(cita);
 }
 
